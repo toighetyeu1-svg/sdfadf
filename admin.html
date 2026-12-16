@@ -1,0 +1,17 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Quản trị — Thiệp mời</title>
+<style>body{margin:0;background:#24170a;color:#fff8ed;font:16px/1.6 system-ui,sans-serif;padding:1.2rem;max-width:900px;margin:auto}h1{font-size:1.4rem;color:#f3b4ff}input,button{font:inherit;padding:.7rem 1rem;border-radius:10px;border:1px solid #ffc94d77;background:#18130e;color:#fff8ed}button{background:linear-gradient(90deg,#7b2d93,#ff8a3d);border:0;font-weight:700;cursor:pointer;min-height:44px}
+.sum{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}.sum div{background:#18130e;border-radius:12px;padding:.7rem 1rem}.sum b{display:block;font-size:1.5rem;color:#ffc94d}.tabs{display:flex;gap:.5rem;margin:.5rem 0}.tabs button.off{background:#18130e;border:1px solid #ffc94d55}
+.item{background:#18130e;border-radius:12px;padding:.8rem 1rem;margin:.5rem 0;border-left:4px solid #f3b4ff}.item small{opacity:.65}.item p{margin:.2rem 0;white-space:pre-wrap;word-break:break-word}#msg{color:#ffc94d}</style></head><body>
+<h1>Trang quản trị thiệp mời</h1>
+<form id="f"><input id="k" type="password" placeholder="Mật khẩu quản trị" autocomplete="current-password" required> <button>Xem phản hồi</button></form><p id="msg"></p>
+<div id="box" hidden><div class="sum"><div><b id="n1">0</b>bạn sẽ tham dự</div><div><b id="n2">0</b>tổng số người</div><div><b id="n3">0</b>không / chưa chắc</div><div><b id="n4">0</b>lời lưu bút</div></div>
+<div class="tabs"><button id="t1">RSVP</button><button id="t2" class="off">Lưu bút</button></div><div id="list"></div></div>
+<script src="js/config.js"></script><script>
+const $=i=>document.getElementById(i);let rows=[],tab="RSVP";
+function show(){const l=$("list");l.textContent="";rows.filter(r=>tab==="RSVP"?r.type.startsWith("RSVP"):!r.type.startsWith("RSVP")).forEach(r=>{const d=document.createElement("div");d.className="item";const s=document.createElement("small");s.textContent=new Date(r.time).toLocaleString("vi-VN");const b=document.createElement("b");b.textContent=r.name;const p=document.createElement("p");p.textContent=r.text;d.append(b," ",s,p);l.append(d)})}
+$("t1").onclick=()=>{tab="RSVP";$("t1").className="";$("t2").className="off";show()};$("t2").onclick=()=>{tab="WISH";$("t2").className="";$("t1").className="off";show()};
+$("f").onsubmit=async e=>{e.preventDefault();const m=$("msg");if(!CONFIG.api){m.textContent="Chưa dán link Apps Script vào js/config.js (ô api).";return}m.textContent="Đang tải...";
+try{const r=await fetch(CONFIG.api+"?key="+encodeURIComponent($("k").value));const d=await r.json();if(!d.ok){m.textContent="Sai mật khẩu.";return}
+rows=d.rows;m.textContent="";$("box").hidden=false;const a=rows.filter(x=>x.type.startsWith("RSVP"));let yes=0,ppl=0,no=0;a.forEach(x=>{if(x.text.startsWith("Tham dự")){yes++;ppl+=parseInt(x.text.split(",")[1])||1}else no++});
+$("n1").textContent=yes;$("n2").textContent=ppl;$("n3").textContent=no;$("n4").textContent=rows.length-a.length;show()}catch{m.textContent="Không tải được. Kiểm tra link Apps Script và mạng."}}
+</script></body></html>

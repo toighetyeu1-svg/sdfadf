@@ -1,0 +1,56 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thiệp mời tốt nghiệp — NgocRuby</title><meta name="theme-color" content="#2a1d0c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Be+Vietnam+Pro:wght@400;500;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css"></head><body>
+<canvas id="fall" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
+<div class="flick" aria-hidden="true"></div><div class="vig" aria-hidden="true"></div><div id="leak" aria-hidden="true"></div><div class="bars t" aria-hidden="true"></div><div class="bars b" aria-hidden="true"></div>
+<div id="leader" hidden aria-hidden="true"><div class="ring"><b id="ldN">3</b></div><i class="cx"></i><i class="cy"></i></div>
+<div class="rail l" aria-hidden="true"></div><div class="rail r" aria-hidden="true"></div><div id="bar" aria-hidden="true"></div><div id="fno" aria-hidden="true">▶ 000</div>
+
+<section id="cover" aria-label="Bìa cuốn lưu bút"><div class="book" id="book"><div class="under"></div>
+ <div class="face"><p class="tag">Cuốn lưu bút của chúng mình</p>
+ <div class="pol"><img id="cvImg" alt="Ảnh bìa" width="300" height="400"><i class="tape"></i></div>
+ <h1 class="script" id="cvName"></h1><p class="sub" id="cvSchool"></p><p class="sub dim" id="cvDate"></p>
+ <button id="openBtn" class="btn">Mở cuốn lưu bút</button><p class="hint">Chạm để lật mở trang bìa</p></div></div></section>
+
+<main id="main" hidden>
+<header class="hero"><div class="badge"><span class="cap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.500 12 0v-5"/></svg></span><div><b id="hSchool"></b><small id="hClass"></small></div></div>
+ <div class="fl"><img id="hFloat" alt="Ảnh nhỏ" width="90" height="120"></div>
+ <div class="photos" id="photos"><div class="pol big"><img id="hImg" alt="Ảnh chính" width="300" height="400"><i class="tape a"></i><i class="tape b"></i></div><div class="pol small"><img id="hImg2" alt="Ảnh phụ" width="120" height="160"></div></div>
+ <div class="ht"><h2 class="serif">Niên Khóa <em id="hYear"></em></h2><p class="script big" id="hName"></p><p class="date" id="hDate"></p><p class="sub" id="hTime"></p><a class="btn" id="mapBtn" target="_blank" rel="noopener">Chỉ đường</a></div></header>
+<svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path id="wv" fill="#e9a6f2"/></svg>
+
+<section class="sc letter"><p class="chip">✎ Lời ngỏ nhỏ</p><div class="box"><h3 class="serif" id="lName"></h3><p class="pinkt" id="lTitle"></p></div><p class="body" id="lBody"></p></section>
+
+<section class="reel" id="reel" aria-label="Dải phim ảnh kỷ niệm"><div class="stick"><p class="chip">◉ Góc ảnh kỷ niệm</p><div class="track" id="track"></div><p class="body small">Cuộn xuống để tua cuộn phim · bấm vào khung hình để phóng to</p></div></section>
+
+<section class="sc quote"><blockquote id="qt"></blockquote></section>
+
+<section class="sc inv"><p class="chip">◷ Vé mời dự lễ</p><h3 class="serif" id="evT"></h3>
+ <div class="ticket"><div class="tk1"><small>Bắt đầu lúc</small><b id="tT"></b><span id="tD"></span></div><div class="tk2"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5"/></svg><b id="stub"></b></div></div>
+ <p class="small2">Cùng đếm ngược đến ngày trọng đại</p>
+ <div class="cd"><div><b id="cdD">00</b><span>Ngày</span></div><div><b id="cdH">00</b><span>Giờ</span></div><div><b id="cdM">00</b><span>Phút</span></div><div><b id="cdS">00</b><span>Giây</span></div></div>
+ <div class="cal"><div class="ch"><span id="cMo"></span><b id="cYr"></b></div><div class="cg" id="cg"></div><svg class="heart" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 29C3 19 0 12 0 8a8 8 0 0116-2 8 8 0 0116 2c0 4-3 11-16 21z" fill="#d42a2a"/></svg></div>
+ <div class="loc"><b>⌖ <span id="vN"></span></b><small id="vA"></small><a class="btn sm" id="mapBtn2" target="_blank" rel="noopener">Chỉ đường</a></div></section>
+
+<section class="sc tl"><p class="chip">Hành trình ngày vui</p><h3 class="serif">Timeline</h3><ul id="tl"></ul></section>
+<section class="sc mp"><p class="chip">Bản đồ</p><div class="mapf"><iframe id="map" title="Bản đồ địa điểm" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></section>
+
+<section class="sc fm"><p class="chip">RSVP</p><form class="card" id="rsvp"><h3 class="serif pk">Xác Nhận Tham Dự</h3><p class="body small">Bạn xác nhận giúp mình để mình có thể chuẩn bị chu đáo hơn nhé!</p>
+ <label>Tên của bạn<input id="rName" required autocomplete="name"></label>
+ <div class="opts" role="radiogroup" aria-label="Tham dự"><label><input type="radio" name="at" value="Tham dự" checked><span>Tham dự</span></label><label><input type="radio" name="at" value="Không tham dự"><span>Không tham dự</span></label><label><input type="radio" name="at" value="Chưa chắc"><span>Chưa chắc</span></label></div>
+ <label class="row">Số người tham dự<input id="rNum" type="number" min="1" max="10" value="1"></label><button class="btn" type="submit">Gửi xác nhận</button><p class="msg" id="rMsg" role="status"></p></form></section>
+
+<section class="sc fm"><p class="chip">Sổ lưu bút</p><form class="card" id="wish"><h3 class="serif pk">Gửi Lời Lưu Bút</h3>
+ <input id="wName" placeholder="Tên của bạn" aria-label="Tên của bạn" required><textarea id="wText" rows="4" placeholder="Lời chúc" aria-label="Lời chúc" required></textarea><button class="btn" type="submit">Gửi lời chúc</button><p class="msg" id="wMsg" role="status"></p></form></section>
+
+<footer class="end"><div class="avatar"><img id="fImg" alt="Ảnh chân dung" width="120" height="120"></div><p class="body" id="fThanks"></p><p class="script big" id="fName"></p><p class="body small" id="fCred"></p></footer>
+</main>
+
+<div id="lb" class="lb" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh"><button class="x" id="lbX" aria-label="Đóng">×</button><button class="nv p" id="lbP" aria-label="Ảnh trước">‹</button><img id="lbImg" alt=""><button class="nv n" id="lbN" aria-label="Ảnh sau">›</button><p id="lbCap"></p></div>
+<button id="mus" class="mus" aria-pressed="false" aria-label="Bật hoặc tắt nhạc" hidden><span class="disc"><b id="musI">▷</b></span><span id="musT">Music Off</span></button>
+<button id="auto" class="auto" hidden>⏸ Dừng cuộn</button>
+<audio id="aud" loop preload="none"></audio>
+<script src="js/config.js"></script><script src="js/main.js"></script></body></html>
